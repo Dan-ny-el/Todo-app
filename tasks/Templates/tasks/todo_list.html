@@ -1,0 +1,18 @@
+{% extends 'tasks/base.html' %}
+{% block title %} Task List {% endblock %} 
+
+{% block content %}
+<h1>My Tasks</h1>
+<ul>
+    {% for todo in todos %}
+        <li>
+            <a href="{% url 'tasks:detail' todo.pk %}">{{ todo.title }}</a>
+            {% if todo.completed %}
+                (Completed)
+            {% endif %}
+        </li>
+    {% empty %}
+        <p>No tasks available.</p>
+    {% endfor %}
+</ul>
+{% endblock %}
